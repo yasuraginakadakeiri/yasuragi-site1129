@@ -159,14 +159,18 @@ export default function Home() {
                   <p className="text-sm font-medium text-gray-600 mb-2 min-h-[40px]">駿河区中田1-9-21<br /><span className="invisible select-none" aria-hidden="true">&nbsp;</span></p>
 
                   <div className="bg-orange-500 p-4 rounded-2xl mt-3 shadow-md flex items-center justify-center">
-                    <p className="text-white text-2xl font-bold">残り3室</p>
+                    <p className="text-white text-2xl font-bold">残り2室</p>
                   </div>
 
                   {/* Capacity Breakdown */}
                   <div className="mt-4 bg-gray-50 p-3 rounded-xl text-left text-sm space-y-2">
                     <div className="flex justify-between items-center border-b border-gray-200 pb-2">
                       <span className="font-bold text-gray-700">本体</span>
-                      <span className="font-medium text-gray-600">定員5名 (<span className="text-red-600 font-bold">入居2名</span>)</span>
+                      <span className="font-medium text-gray-600">定員5名 (<span className="text-red-600 font-bold">入居3名</span>)</span>
+                    </div>
+                    <div className="flex justify-between items-center pt-1">
+                      <span className="font-bold text-gray-700">サテライト</span>
+                      <span className="font-medium text-gray-600">定員2名 (入居0名)</span>
                     </div>
                   </div>
                 </div>
@@ -241,15 +245,15 @@ export default function Home() {
                   <p className="text-xl font-bold text-green-800">やすらぎの家 敷地</p>
                   <p className="text-sm font-medium text-gray-600 mb-2">駿河区敷地2-26-2 左京ビル201</p>
 
-                  <div className="bg-gray-400 p-4 rounded-2xl mt-3 shadow-md flex items-center justify-center">
-                    <p className="text-white text-2xl font-bold">満室</p>
+                  <div className="bg-orange-500 p-4 rounded-2xl mt-3 shadow-md flex items-center justify-center">
+                    <p className="text-white text-2xl font-bold">残り1室</p>
                   </div>
 
                   {/* Capacity Breakdown */}
                   <div className="mt-4 bg-gray-50 p-3 rounded-xl text-left text-sm space-y-2">
                     <div className="flex justify-between items-center border-b border-gray-200 pb-2">
                       <span className="font-bold text-gray-700">本体</span>
-                      <span className="font-medium text-gray-600">定員5名 (入居5名)</span>
+                      <span className="font-medium text-gray-600">定員5名 (<span className="text-red-600 font-bold">入居4名</span>)</span>
                     </div>
                     <div className="flex justify-between items-center pt-1">
                       <span className="font-bold text-gray-700">サテライト</span>
@@ -293,18 +297,19 @@ export default function Home() {
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-6">
             <h2 className="text-2xl md:text-3xl font-bold text-green-800">やすらぎの家 中田</h2>
             <div className="bg-orange-500 flex items-center justify-center px-6 py-3 rounded-full shadow-md">
-              <p className="text-white text-xl font-bold">残り3室</p>
+              <p className="text-white text-xl font-bold">残り2室</p>
             </div>
           </div>
 
           <div className="bg-white p-4 md:p-6 rounded-2xl border border-orange-100 shadow-sm mb-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-              {/* 外観写真 (Placeholder) */}
-              <div className="relative min-h-[200px] md:min-h-0 bg-gray-200 rounded-xl flex items-center justify-center">
-                <div className="text-center p-4">
-                  <i className="ri-building-line text-4xl text-gray-400 mb-2 block"></i>
-                  <span className="text-gray-500 font-bold">外観パース準備中</span>
-                </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+              {/* 外観写真 */}
+              <div className="relative min-h-[260px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[380px] overflow-hidden rounded-xl shadow-lg">
+                <img
+                  src="/中田上外観.jpg"
+                  alt="やすらぎの家 中田 外観"
+                  className="absolute inset-0 w-full h-full object-cover object-[center_45%]"
+                />
               </div>
 
               {/* 施設概要 & 主な設備 (2カラムレイアウト) */}
@@ -319,8 +324,16 @@ export default function Home() {
                         <td className="py-1">5室</td>
                       </tr>
                       <tr className="border-b border-gray-200">
+                        <td className="py-1 font-semibold">居室の広さ</td>
+                        <td className="py-1">6畳～12畳</td>
+                      </tr>
+                      <tr className="border-b border-gray-200">
+                        <td className="py-1 font-semibold">建物構造</td>
+                        <td className="py-1">木造3階建て</td>
+                      </tr>
+                      <tr className="border-b border-gray-200">
                         <td className="py-1 font-semibold">開設年月</td>
-                        <td className="py-1">2026年4月予定</td>
+                        <td className="py-1">2026年5月</td>
                       </tr>
                     </tbody>
                   </table>
@@ -329,22 +342,59 @@ export default function Home() {
                 {/* 主な設備 */}
                 <div className="bg-stone-50 rounded-xl p-4 h-full">
                   <h4 className="text-sm font-bold text-green-800 mb-2 text-center">主な設備</h4>
-                  <p className="text-sm text-gray-500 text-center">準備中</p>
+                  <ul className="text-sm text-gray-700 space-y-1 list-disc list-inside">
+                    <li>全室鍵付き個室</li>
+                    <li>エアコン・ベッド・布団一式完備</li>
+                    <li>トイレ・浴室：2ヶ所、洗面所3ヶ所</li>
+                    <li>冷蔵庫・洗濯機・レンジ：各2台</li>
+                    <li>Wi-Fi完備</li>
+                  </ul>
                 </div>
               </div>
 
-              {/* 内観写真 (Placeholder) */}
-              <div className="relative min-h-[200px] md:min-h-0 bg-gray-200 rounded-xl flex items-center justify-center">
-                <div className="text-center p-4">
-                  <i className="ri-home-smile-line text-4xl text-gray-400 mb-2 block"></i>
-                  <span className="text-gray-500 font-bold">内観イメージ準備中</span>
-                </div>
+              {/* 内観写真 */}
+              <div className="relative min-h-[260px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[380px] overflow-hidden rounded-xl shadow-lg">
+                <img
+                  src="/中田下ダイニング.jpg"
+                  alt="やすらぎの家 中田 ダイニング"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
               </div>
 
               {/* 利用料金 */}
               <div>
                 <h3 className="text-xl md:text-2xl font-bold text-green-800 mb-2 text-center md:text-left">利用料金</h3>
-                <p className="text-base text-gray-700 text-center md:text-left py-4">詳細が決まり次第、掲載いたします。</p>
+                <div className="w-full max-w-sm mx-auto md:mx-0">
+                  <table className="w-full text-gray-700 text-lg">
+                    <tbody>
+                      <tr className="border-b border-gray-200">
+                        <td className="py-1 font-semibold">月額利用料</td>
+                        <td className="py-1 text-right font-bold">84,000円～90,000円</td>
+                      </tr>
+                      <tr className="border-b border-gray-200">
+                        <td className="py-1 font-semibold pl-4 text-sm">家賃</td>
+                        <td className="py-1 text-right text-sm">39,000円～45,000円</td>
+                      </tr>
+                      <tr className="border-b border-gray-200">
+                        <td className="py-1 font-semibold pl-4 text-sm">食費</td>
+                        <td className="py-1 text-right text-sm">25,000円</td>
+                      </tr>
+                      <tr className="border-b border-gray-200">
+                        <td className="py-1 font-semibold pl-4 text-sm">水道光熱費</td>
+                        <td className="py-1 text-right text-sm">17,000円</td>
+                      </tr>
+                      <tr className="border-b border-gray-200">
+                        <td className="py-1 font-semibold pl-4 text-sm">日用品費</td>
+                        <td className="py-1 text-right text-sm">3,000円</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p className="text-xs text-gray-500 mt-2">
+                    国の家賃補助利用で上記金額より10,000円/月引かれます。<br />
+                    ※体験利用1泊2食/3,000円（日数、回数はご相談ください）<br />
+                    ※各市町村に助成制度がありますので、各自治体にご確認ください。
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -354,24 +404,26 @@ export default function Home() {
               <div className="grid lg:grid-cols-2 gap-3">
                 <div className="space-y-2 text-gray-700 text-base">
                   <div className="flex items-start border-b border-gray-200 pb-3 mb-3">
-                    <span className="font-bold shrink-0 w-[5.5em]">バス：</span>
-                    <span>静岡駅南口より静鉄バス22番のりば<br />石田街道線乗車約2分<br />『大坪町』バス停下車→徒歩約5分</span>
-                  </div>
-                  <div className="flex items-start border-b border-gray-200 pb-3 mb-3">
-                    <span className="font-bold shrink-0 w-[5.5em]">徒歩：</span>
-                    <span>静岡駅より徒歩１１分</span>
+                    <span className="font-bold shrink-0 w-[5.5em]">交通：</span>
+                    <span>
+                      静岡駅より徒歩12分<br />
+                      または<br />
+                      静岡駅南口より静鉄バス22番のりば<br />
+                      石田街道線乗車約2分<br />
+                      『大坪町』バス停下車→徒歩約5分
+                    </span>
                   </div>
                   <div className="flex items-start border-b border-gray-200 pb-3 mb-3">
                     <span className="font-bold shrink-0 w-[5.5em]">駐車場：</span>
-                    <span>あり（２台分）</span>
+                    <span>あり（2台分）</span>
                   </div>
                   <div className="flex items-start border-b border-gray-200 pb-3 mb-3">
                     <span className="font-bold shrink-0 w-[5.5em]">近隣施設：</span>
-                    <span>富士屋中田店　徒歩１分<br />ローソン静岡馬淵三丁目店　徒歩５分</span>
+                    <span>富士屋中田店　徒歩1分<br />ウエルシア静岡中田店　徒歩6分</span>
                   </div>
                   <div className="flex items-start">
                     <span className="font-bold shrink-0 w-[5.5em]">住所：</span>
-                    <span>静岡市駿河区中田１－９ー２１</span>
+                    <span>静岡市駿河区中田1丁目9-21</span>
                   </div>
                 </div>
                 <div className="bg-gray-100 rounded-xl overflow-hidden flex justify-center items-center py-2">
@@ -415,13 +467,13 @@ export default function Home() {
           </div>
 
           <div className="bg-white p-4 md:p-6 rounded-2xl border border-orange-100 shadow-sm mb-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
               {/* 外観写真 */}
-              <div className="relative min-h-[200px] md:min-h-0">
+              <div className="relative min-h-[260px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[380px] overflow-hidden rounded-xl shadow-lg">
                 <img
-                  src="https://readdy.ai/api/search-image?query=Modern%20Japanese%20group%20home%20exterior%20building%20facade%2C%20two-story%20residential%20building%20with%20accessible%20entrance%2C%20clean%20contemporary%20architecture%2C%20well-maintained%20garden%20and%20parking%20area%2C%20welcoming%20community%20facility%20design&width=600&height=400&seq=petit-oga-exterior-main&orientation=landscape"
-                  alt="プチ小鹿 外観"
-                  className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg"
+                  src="/小鹿上外観.jpg"
+                  alt="やすらぎの家 小鹿 外観"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>
 
@@ -466,11 +518,11 @@ export default function Home() {
               </div>
 
               {/* 内観写真 */}
-              <div className="relative min-h-[200px] md:min-h-0">
+              <div className="relative min-h-[260px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[380px] overflow-hidden rounded-xl shadow-lg">
                 <img
-                  src="https://readdy.ai/api/search-image?query=Comfortable%20group%20home%20living%20room%20with%20modern%20furniture%2C%20accessible%20design%2C%20warm%20lighting%2C%20communal%20seating%20area%2C%20clean%20and%20welcoming%20interior%20space%20for%20residents%20with%20disabilities&width=600&height=400&seq=petit-oga-interior-main&orientation=landscape"
-                  alt="プチ小鹿 内観"
-                  className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg"
+                  src="/小鹿下食堂.jpg"
+                  alt="やすらぎの家 小鹿 食堂"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>
 
@@ -504,7 +556,7 @@ export default function Home() {
                   </table>
                   <p className="text-xs text-gray-500 mt-2">
                     国の家賃補助利用で上記金額より10,000円/月引かれます。<br />
-                    ※体験利用1泊2食/2,500円（日数、回数はご相談ください）<br />
+                    ※体験利用1泊2食/3,000円（日数、回数はご相談ください）<br />
                     ※各市町村に助成制度がありますので、各自治体にご確認ください。
                   </p>
                 </div>
@@ -571,13 +623,13 @@ export default function Home() {
           </div>
 
           <div className="bg-white p-4 md:p-6 rounded-2xl border border-orange-100 shadow-sm mb-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
               {/* 外観写真 */}
-              <div className="relative min-h-[200px] md:min-h-0">
+              <div className="relative min-h-[260px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[380px] overflow-hidden rounded-xl shadow-lg bg-stone-50">
                 <img
-                  src="https://readdy.ai/api/search-image?query=Urban%20group%20home%20building%20in%20city%20center%2C%20modern%20multi-story%20residential%20facility%2C%20accessible%20entrance%20with%20ramp%2C%20clean%20contemporary%20design%2C%20well-maintained%20urban%20setting%20with%20street%20access&width=600&height=400&seq=sanbancho-exterior-main&orientation=landscape"
-                  alt="三番町施設 外観"
-                  className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg"
+                  src="/三番町上外観.jpg"
+                  alt="やすらぎの家 三番町 外観"
+                  className="absolute inset-0 w-full h-full object-contain"
                 />
               </div>
 
@@ -623,11 +675,11 @@ export default function Home() {
               </div>
 
               {/* 内観写真 */}
-              <div className="relative min-h-[200px] md:min-h-0">
+              <div className="relative min-h-[260px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[380px] overflow-hidden rounded-xl shadow-lg">
                 <img
-                  src="https://readdy.ai/api/search-image?query=Spacious%20group%20home%20common%20area%20with%20comfortable%20seating%2C%20modern%20interior%20design%2C%20accessible%20layout%2C%20natural%20lighting%2C%20welcoming%20community%20space%20for%20residents%20and%20staff%20interaction&width=600&height=400&seq=sanbancho-interior-main&orientation=landscape"
-                  alt="三番町施設 内観"
-                  className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg"
+                  src="/三番町下.jpg"
+                  alt="やすらぎの家 三番町 内観"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>
 
@@ -661,7 +713,7 @@ export default function Home() {
                   </table>
                   <p className="text-xs text-gray-500 mt-2">
                     国の家賃補助利用で上記金額より10,000円/月引かれます。<br />
-                    ※体験利用1泊2食/2,500円（日数、回数はご相談ください）<br />
+                    ※体験利用1泊2食/3,000円（日数、回数はご相談ください）<br />
                     ※各市町村に助成制度がありますので、各自治体にご確認ください。
                   </p>
                 </div>
@@ -722,20 +774,20 @@ export default function Home() {
         <div className="max-w-7xl mx-auto relative">
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-6">
             <h2 className="text-2xl md:text-3xl font-bold text-green-800">やすらぎの家 敷地</h2>
-            <div className="bg-gray-400 flex items-center justify-center px-6 py-3 rounded-full shadow-md">
-              <p className="text-white text-2xl font-bold">満室</p>
+            <div className="bg-orange-500 flex items-center justify-center px-6 py-3 rounded-full shadow-md">
+              <p className="text-white text-2xl font-bold">残り1室</p>
             </div>
           </div>
 
           {/* 統合されたブロック - 施設概要とアクセスをぎゅっと詰める */}
           <div className="bg-white p-4 md:p-6 rounded-2xl border border-orange-100 shadow-sm mb-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
               {/* 外観写真 */}
-              <div className="relative min-h-[200px] md:min-h-0">
+              <div className="relative min-h-[260px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[380px] overflow-hidden rounded-xl shadow-lg">
                 <img
-                  src="https://readdy.ai/api/search-image?query=Modern%20apartment%20building%20housing%20group%20home%20facility%2C%20multi-story%20residential%20complex%20with%20accessible%20entrance%2C%20clean%20contemporary%20architecture%2C%20urban%20setting%20with%20parking%20area%20and%20landscaping&width=600&height=400&seq=shikiji-exterior-main&orientation=landscape"
-                  alt="敷地施設 外観"
-                  className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg"
+                  src="/敷地上外観.JPG"
+                  alt="やすらぎの家 敷地 外観"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>
 
@@ -781,11 +833,11 @@ export default function Home() {
               </div>
 
               {/* 内観写真 */}
-              <div className="relative min-h-[200px] md:min-h-0">
+              <div className="relative min-h-[260px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[380px] overflow-hidden rounded-xl shadow-lg">
                 <img
-                  src="https://readdy.ai/api/search-image?query=Modern%20group%20home%20living%20room%20with%20comfortable%20furniture%2C%20accessible%20design%2C%20bright%20natural%20lighting%2C%20communal%20seating%20area%2C%20clean%20and%20welcoming%20interior%20space%20for%20residents%20with%20disabilities&width=600&height=400&seq=shikiji-interior-main&orientation=landscape"
-                  alt="敷地施設 内観"
-                  className="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg"
+                  src="/敷地下.JPG"
+                  alt="やすらぎの家 敷地 内観"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>
 
