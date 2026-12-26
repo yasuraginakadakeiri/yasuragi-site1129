@@ -213,7 +213,7 @@ export default function Home() {
       <section className="relative bg-gradient-to-br from-orange-100 via-orange-50 to-yellow-50 pt-0 pb-16 px-6 md:pt-6 md:pb-24 mt-16 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-no-repeat scale-[1.2]"
-          style={{ backgroundImage: 'url("/ヒーロー画像⑤.png")', backgroundPosition: 'calc(50% + 100px) center' }}
+          style={{ backgroundImage: 'url("/ヒーロー画像⑤.webp")', backgroundPosition: 'calc(50% + 100px) center' }}
         ></div>
         <div className="absolute inset-0 bg-white/80"></div>
         <div className="relative max-w-7xl mx-auto z-10">
@@ -244,7 +244,7 @@ export default function Home() {
         id="facilities"
         className="py-16 px-6 relative z-10"
         style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像①.jpg")',
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像①.webp")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -319,7 +319,7 @@ export default function Home() {
         id="nakada-detail"
         className="py-12 px-6 relative overflow-hidden"
         style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像①.jpg")',
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像①.webp")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -479,7 +479,7 @@ export default function Home() {
         id="petit-oga-detail"
         className="py-12 px-6 relative overflow-hidden"
         style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像②.jpg")',
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像②.webp")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -498,7 +498,7 @@ export default function Home() {
               {/* 外観写真 */}
               <div className="relative min-h-[260px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[380px] overflow-hidden rounded-xl shadow-lg">
                 <img
-                  src="/小鹿上外観.jpg"
+                  src="/小鹿上外観.webp"
                   alt="やすらぎの家 小鹿 外観"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
@@ -547,7 +547,7 @@ export default function Home() {
               {/* 内観写真 */}
               <div className="relative min-h-[260px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[380px] overflow-hidden rounded-xl shadow-lg">
                 <img
-                  src="/小鹿下食堂.jpg"
+                  src="/小鹿下食堂.webp"
                   alt="やすらぎの家 小鹿 食堂"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
@@ -636,7 +636,7 @@ export default function Home() {
         id="sanbancho-detail"
         className="py-12 px-6 relative overflow-hidden"
         style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像③.jpg")',
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像③.webp")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -791,7 +791,7 @@ export default function Home() {
         id="shikiji-detail"
         className="py-12 px-6 relative overflow-hidden"
         style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像④.jpg")',
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像④.webp")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -946,7 +946,7 @@ export default function Home() {
         id="about"
         className="py-24 px-6 relative overflow-hidden"
         style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像③.jpg")',
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像③.webp")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -963,7 +963,7 @@ export default function Home() {
               {/* 画像を配置するスペース（1/3） */}
               <div className="w-full h-full rounded-3xl overflow-hidden shadow-md min-h-[300px]">
                 <img
-                  src="/ごあいさつ会話.png"
+                  src="/ごあいさつ会話.webp"
                   alt="スタッフと利用者様の会話の様子"
                   className="w-full h-full object-cover"
                 />
@@ -995,7 +995,7 @@ export default function Home() {
         id="daily-flow"
         className="py-12 px-6 relative overflow-hidden min-h-screen flex items-center"
         style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像④.jpg")',
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像④.webp")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -1108,7 +1108,7 @@ export default function Home() {
               {/* 1 (Left) */}
               <div className="w-3/4 self-start bg-transparent rounded-3xl overflow-hidden border-2 border-white/50 shadow-md">
                 <img
-                  src="/お部屋の会話.png"
+                  src="/お部屋の会話.webp"
                   alt="お部屋の会話"
                   className="w-full h-auto scale-125"
                 />
@@ -1117,7 +1117,7 @@ export default function Home() {
               {/* 2 (Right) */}
               <div className="w-3/4 self-end bg-transparent rounded-3xl overflow-hidden border-2 border-white/50 shadow-md">
                 <img
-                  src="/食事②.png"
+                  src="/食事②.webp"
                   alt="食事の様子"
                   className="w-full h-auto scale-110"
                 />
@@ -1137,7 +1137,7 @@ export default function Home() {
       <div
         className="relative overflow-hidden"
         style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像⑤.jpg")',
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像⑤.webp")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -1374,7 +1374,7 @@ export default function Home() {
         id="contact"
         className="py-24 px-6 relative overflow-hidden"
         style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像②.jpg")',
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url("/葉っぱ画像②.webp")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

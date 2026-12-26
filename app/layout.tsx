@@ -34,8 +34,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "障がい者グループホーム やすらぎの家｜静岡市駿河区",
+  title: "グループホーム やすらぎの家｜静岡市駿河区（中田・小鹿・三番町・敷地）",
   description: "静岡市駿河区にある障がい者グループホーム「やすらぎの家」。穏やかに、自分らしく暮らせる居場所を提供いたします。定員5名の少人数制で、きめ細やかなサポートを行っています。",
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "グループホーム やすらぎの家",
+  url: "https://yasuragihome.com",
 };
 
 export default function RootLayout({
@@ -48,6 +55,10 @@ export default function RootLayout({
       <body
         className={`${mPlusRounded.variable} ${zenMaruGothic.variable} ${geistSans.variable} ${geistMono.variable} ${pacifico.variable} font-m-plus-rounded antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
         {children}
       </body>
     </html>
