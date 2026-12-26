@@ -12,6 +12,116 @@ const LeafletMap = dynamic(() => import('../components/LeafletMap'), {
   loading: () => <div className="w-full h-full min-h-[400px] bg-gray-100 animate-pulse rounded-3xl flex items-center justify-center text-gray-400">地図を読み込み中...</div>
 });
 
+interface FacilityVacancy {
+  mainCapacity: number;
+  mainOccupied: number;
+  satelliteCapacity: number;
+  satelliteOccupied: number;
+}
+
+// ▼ 各施設の定員・入居人数（ここの数字を変えるだけで「残り○室 / 満室」と色・上下の表示が自動で切り替わります）
+const FACILITY_VACANCIES: Record<'nakada' | 'petitOga' | 'sanbancho' | 'shikiji', FacilityVacancy> = {
+  nakada: {
+    mainCapacity: 5,
+    mainOccupied: 3,
+    satelliteCapacity: 2,
+    satelliteOccupied: 0,
+  },
+  petitOga: {
+    mainCapacity: 6,
+    mainOccupied: 6,
+    satelliteCapacity: 2,
+    satelliteOccupied: 0,
+  },
+  sanbancho: {
+    mainCapacity: 6,
+    mainOccupied: 5,
+    satelliteCapacity: 2,
+    satelliteOccupied: 0,
+  },
+  shikiji: {
+    mainCapacity: 5,
+    mainOccupied: 4,
+    satelliteCapacity: 2,
+    satelliteOccupied: 2,
+  },
+};
+
+/** 定員と入居人数から空き室数・ラベル・バッジ背景色を算出する */
+function getVacancyInfo(vacancy: FacilityVacancy) {
+  const remaining = Math.max(0, vacancy.mainCapacity - vacancy.mainOccupied);
+  const isFull = remaining === 0;
+  return {
+    remaining,
+    isFull,
+    label: isFull ? '満室' : `残り${remaining}室`,
+    badgeBgClass: isFull ? 'bg-gray-400' : 'bg-orange-500',
+  };
+}
+
+/** 施設詳細セクション見出し横の空き状況バッジ */
+function VacancyStatusBadge({ vacancy }: { vacancy: FacilityVacancy }) {
+  const { label, badgeBgClass } = getVacancyInfo(vacancy);
+  return (
+    <div className={`${badgeBgClass} flex items-center justify-center px-6 py-3 rounded-full shadow-md`}>
+      <p className="text-white text-2xl font-bold">{label}</p>
+    </div>
+  );
+}
+
+interface FacilitySummaryCardProps {
+  name: string;
+  address: React.ReactNode;
+  vacancy: FacilityVacancy;
+  onClick: () => void;
+}
+
+/** 空き状況一覧の施設カード */
+function FacilitySummaryCard({ name, address, vacancy, onClick }: FacilitySummaryCardProps) {
+  const { isFull, label, badgeBgClass } = getVacancyInfo(vacancy);
+
+  return (
+    <button
+      onClick={onClick}
+      className="bg-white p-7 rounded-3xl border border-gray-200 shadow-sm text-center flex flex-col hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
+    >
+      <div className="space-y-2 flex-1 w-full">
+        <p className="text-xl font-bold text-green-800">{name}</p>
+        {address}
+
+        <div className={`${badgeBgClass} p-4 rounded-2xl mt-3 shadow-md flex items-center justify-center`}>
+          <p className="text-white text-2xl font-bold">{label}</p>
+        </div>
+
+        {/* Capacity Breakdown */}
+        <div className="mt-4 bg-gray-50 p-3 rounded-xl text-left text-sm space-y-2">
+          <div className="flex justify-between items-center border-b border-gray-200 pb-2">
+            <span className="font-bold text-gray-700">本体</span>
+            <span className="font-medium text-gray-600">
+              定員{vacancy.mainCapacity}名 (
+              {isFull ? (
+                <>入居{vacancy.mainOccupied}名</>
+              ) : (
+                <span className="text-red-600 font-bold">入居{vacancy.mainOccupied}名</span>
+              )}
+              )
+            </span>
+          </div>
+          <div className="flex justify-between items-center pt-1">
+            <span className="font-bold text-gray-700">サテライト</span>
+            <span className="font-medium text-gray-600">
+              定員{vacancy.satelliteCapacity}名 (入居{vacancy.satelliteOccupied}名)
+            </span>
+          </div>
+        </div>
+      </div>
+      <div className="mt-4 text-green-600 font-medium">
+        <i className="ri-arrow-down-line text-lg"></i>
+      </div>
+    </button>
+  );
+}
+
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -150,121 +260,42 @@ export default function Home() {
 
             {/* Cards List - Right on PC, Bottom on Mobile */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <button
+              <FacilitySummaryCard
+                name="やすらぎの家 中田"
+                address={
+                  <p className="text-sm font-medium text-gray-600 mb-2 min-h-[40px]">
+                    駿河区中田1-9-21<br />
+                    <span className="invisible select-none" aria-hidden="true">&nbsp;</span>
+                  </p>
+                }
+                vacancy={FACILITY_VACANCIES.nakada}
                 onClick={() => scrollToSection('nakada-detail')}
-                className="bg-white p-7 rounded-3xl border border-gray-200 shadow-sm text-center flex flex-col hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
-              >
-                <div className="space-y-2 flex-1 w-full">
-                  <p className="text-xl font-bold text-green-800">やすらぎの家 中田</p>
-                  <p className="text-sm font-medium text-gray-600 mb-2 min-h-[40px]">駿河区中田1-9-21<br /><span className="invisible select-none" aria-hidden="true">&nbsp;</span></p>
+              />
 
-                  <div className="bg-orange-500 p-4 rounded-2xl mt-3 shadow-md flex items-center justify-center">
-                    <p className="text-white text-2xl font-bold">残り2室</p>
-                  </div>
-
-                  {/* Capacity Breakdown */}
-                  <div className="mt-4 bg-gray-50 p-3 rounded-xl text-left text-sm space-y-2">
-                    <div className="flex justify-between items-center border-b border-gray-200 pb-2">
-                      <span className="font-bold text-gray-700">本体</span>
-                      <span className="font-medium text-gray-600">定員5名 (<span className="text-red-600 font-bold">入居3名</span>)</span>
-                    </div>
-                    <div className="flex justify-between items-center pt-1">
-                      <span className="font-bold text-gray-700">サテライト</span>
-                      <span className="font-medium text-gray-600">定員2名 (入居0名)</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-4 text-green-600 font-medium">
-                  <i className="ri-arrow-down-line text-lg"></i>
-                </div>
-              </button>
-
-              <button
+              <FacilitySummaryCard
+                name="やすらぎの家 小鹿"
+                address={
+                  <p className="text-sm font-medium text-gray-600 mb-2 min-h-[40px]">
+                    駿河区小鹿2丁目39-1<br />プチメリル小鹿
+                  </p>
+                }
+                vacancy={FACILITY_VACANCIES.petitOga}
                 onClick={() => scrollToSection('petit-oga-detail')}
-                className="bg-white p-7 rounded-3xl border border-gray-200 shadow-sm text-center flex flex-col hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
-              >
-                <div className="space-y-2 flex-1 w-full">
-                  <p className="text-xl font-bold text-green-800">やすらぎの家 小鹿</p>
-                  <p className="text-sm font-medium text-gray-600 mb-2 min-h-[40px]">駿河区小鹿2丁目39-1<br />プチメリル小鹿</p>
+              />
 
-                  <div className="bg-gray-400 p-4 rounded-2xl mt-3 shadow-md flex items-center justify-center">
-                    <p className="text-white text-2xl font-bold">満室</p>
-                  </div>
-
-                  {/* Capacity Breakdown */}
-                  <div className="mt-4 bg-gray-50 p-3 rounded-xl text-left text-sm space-y-2">
-                    <div className="flex justify-between items-center border-b border-gray-200 pb-2">
-                      <span className="font-bold text-gray-700">本体</span>
-                      <span className="font-medium text-gray-600">定員6名 (入居6名)</span>
-                    </div>
-                    <div className="flex justify-between items-center pt-1">
-                      <span className="font-bold text-gray-700">サテライト</span>
-                      <span className="font-medium text-gray-600">定員2名 (入居0名)</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-4 text-green-600 font-medium">
-                  <i className="ri-arrow-down-line text-lg"></i>
-                </div>
-              </button>
-
-              <button
+              <FacilitySummaryCard
+                name="やすらぎの家 三番町"
+                address={<p className="text-sm font-medium text-gray-600 mb-2">葵区三番町23-6</p>}
+                vacancy={FACILITY_VACANCIES.sanbancho}
                 onClick={() => scrollToSection('sanbancho-detail')}
-                className="bg-white p-7 rounded-3xl border border-gray-200 shadow-sm text-center flex flex-col hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
-              >
-                <div className="space-y-2 flex-1 w-full">
-                  <p className="text-xl font-bold text-green-800">やすらぎの家 三番町</p>
-                  <p className="text-sm font-medium text-gray-600 mb-2">葵区三番町23-6</p>
+              />
 
-                  <div className="bg-orange-500 p-4 rounded-2xl mt-3 shadow-md flex items-center justify-center">
-                    <p className="text-white text-2xl font-bold">残り1室</p>
-                  </div>
-
-                  {/* Capacity Breakdown */}
-                  <div className="mt-4 bg-gray-50 p-3 rounded-xl text-left text-sm space-y-2">
-                    <div className="flex justify-between items-center border-b border-gray-200 pb-2">
-                      <span className="font-bold text-gray-700">本体</span>
-                      <span className="font-medium text-gray-600">定員6名 (<span className="text-red-600 font-bold">入居5名</span>)</span>
-                    </div>
-                    <div className="flex justify-between items-center pt-1">
-                      <span className="font-bold text-gray-700">サテライト</span>
-                      <span className="font-medium text-gray-600">定員2名 (入居0名)</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-4 text-green-600 font-medium">
-                  <i className="ri-arrow-down-line text-lg"></i>
-                </div>
-              </button>
-
-              <button
+              <FacilitySummaryCard
+                name="やすらぎの家 敷地"
+                address={<p className="text-sm font-medium text-gray-600 mb-2">駿河区敷地2-26-2 左京ビル201</p>}
+                vacancy={FACILITY_VACANCIES.shikiji}
                 onClick={() => scrollToSection('shikiji-detail')}
-                className="bg-white p-7 rounded-3xl border border-gray-200 shadow-sm text-center flex flex-col hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
-              >
-                <div className="space-y-2 flex-1 w-full">
-                  <p className="text-xl font-bold text-green-800">やすらぎの家 敷地</p>
-                  <p className="text-sm font-medium text-gray-600 mb-2">駿河区敷地2-26-2 左京ビル201</p>
-
-                  <div className="bg-orange-500 p-4 rounded-2xl mt-3 shadow-md flex items-center justify-center">
-                    <p className="text-white text-2xl font-bold">残り1室</p>
-                  </div>
-
-                  {/* Capacity Breakdown */}
-                  <div className="mt-4 bg-gray-50 p-3 rounded-xl text-left text-sm space-y-2">
-                    <div className="flex justify-between items-center border-b border-gray-200 pb-2">
-                      <span className="font-bold text-gray-700">本体</span>
-                      <span className="font-medium text-gray-600">定員5名 (<span className="text-red-600 font-bold">入居4名</span>)</span>
-                    </div>
-                    <div className="flex justify-between items-center pt-1">
-                      <span className="font-bold text-gray-700">サテライト</span>
-                      <span className="font-medium text-gray-600">定員2名 (入居2名)</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-4 text-green-600 font-medium">
-                  <i className="ri-arrow-down-line text-lg"></i>
-                </div>
-              </button>
+              />
             </div>
           </div>
         </div>
@@ -296,9 +327,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto relative">
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-6">
             <h2 className="text-2xl md:text-3xl font-bold text-green-800">やすらぎの家 中田</h2>
-            <div className="bg-orange-500 flex items-center justify-center px-6 py-3 rounded-full shadow-md">
-              <p className="text-white text-xl font-bold">残り2室</p>
-            </div>
+            <VacancyStatusBadge vacancy={FACILITY_VACANCIES.nakada} />
           </div>
 
           <div className="bg-white p-4 md:p-6 rounded-2xl border border-orange-100 shadow-sm mb-6">
@@ -458,9 +487,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto relative">
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-6">
             <h2 className="text-2xl md:text-3xl font-bold text-green-800">やすらぎの家 小鹿</h2>
-            <div className="bg-gray-400 flex items-center justify-center px-6 py-3 rounded-full shadow-md">
-              <p className="text-white text-2xl font-bold">満室</p>
-            </div>
+            <VacancyStatusBadge vacancy={FACILITY_VACANCIES.petitOga} />
           </div>
           <div className="text-center mb-6">
             <p className="text-lg font-bold text-orange-600">【一人暮らしに近い完全個室型】</p>
@@ -617,9 +644,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto relative">
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-6">
             <h2 className="text-2xl md:text-3xl font-bold text-green-800">やすらぎの家 三番町</h2>
-            <div className="bg-orange-500 flex items-center justify-center px-6 py-3 rounded-full shadow-md">
-              <p className="text-white text-2xl font-bold">残り1室</p>
-            </div>
+            <VacancyStatusBadge vacancy={FACILITY_VACANCIES.sanbancho} />
           </div>
 
           <div className="bg-white p-4 md:p-6 rounded-2xl border border-orange-100 shadow-sm mb-6">
@@ -774,9 +799,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto relative">
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-6">
             <h2 className="text-2xl md:text-3xl font-bold text-green-800">やすらぎの家 敷地</h2>
-            <div className="bg-orange-500 flex items-center justify-center px-6 py-3 rounded-full shadow-md">
-              <p className="text-white text-2xl font-bold">残り1室</p>
-            </div>
+            <VacancyStatusBadge vacancy={FACILITY_VACANCIES.shikiji} />
           </div>
 
           {/* 統合されたブロック - 施設概要とアクセスをぎゅっと詰める */}
