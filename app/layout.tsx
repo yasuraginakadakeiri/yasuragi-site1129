@@ -1,37 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Pacifico, Zen_Maru_Gothic, M_PLUS_Rounded_1c } from "next/font/google";
 import "./globals.css";
-
-const mPlusRounded = M_PLUS_Rounded_1c({
-  weight: ['300', '400', '500', '700', '800', '900'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-m-plus-rounded',
-})
-
-const zenMaruGothic = Zen_Maru_Gothic({
-  weight: ['300', '400', '500', '700', '900'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-zen-maru-gothic',
-})
-
-const pacifico = Pacifico({
-  weight: '400',
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-pacifico',
-})
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "グループホーム やすらぎの家｜静岡市駿河区（中田・小鹿・三番町・敷地）",
@@ -52,9 +20,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" suppressHydrationWarning={true}>
-      <body
-        className={`${mPlusRounded.variable} ${zenMaruGothic.variable} ${geistSans.variable} ${geistMono.variable} ${pacifico.variable} font-m-plus-rounded antialiased`}
-      >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&family=Zen+Maru+Gothic:wght@400;700&display=swap"
+        />
+      </head>
+      <body className="font-m-plus-rounded antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}

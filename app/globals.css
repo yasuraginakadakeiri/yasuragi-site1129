@@ -5,7 +5,11 @@
 
 /* フォント設定 */
 .font-m-plus-rounded {
-  font-family: var(--font-m-plus-rounded), 'M PLUS Rounded 1c', sans-serif;
+  font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+}
+
+.font-zen-maru {
+  font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
 }
 
 /* HP全体の背景 - オレンジや黄色の水玉模様 */
