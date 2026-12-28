@@ -23,13 +23,13 @@ interface FacilityVacancy {
 const FACILITY_VACANCIES: Record<'nakada' | 'petitOga' | 'sanbancho' | 'shikiji', FacilityVacancy> = {
   nakada: {
     mainCapacity: 5,
-    mainOccupied: 3,
+    mainOccupied: 4,
     satelliteCapacity: 2,
     satelliteOccupied: 0,
   },
   petitOga: {
     mainCapacity: 6,
-    mainOccupied: 6,
+    mainOccupied: 5,
     satelliteCapacity: 2,
     satelliteOccupied: 0,
   },
@@ -37,7 +37,7 @@ const FACILITY_VACANCIES: Record<'nakada' | 'petitOga' | 'sanbancho' | 'shikiji'
     mainCapacity: 6,
     mainOccupied: 5,
     satelliteCapacity: 2,
-    satelliteOccupied: 0,
+    satelliteOccupied: 2,
   },
   shikiji: {
     mainCapacity: 5,
